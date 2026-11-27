@@ -290,4 +290,12 @@ function calculate(gateType, input1, input2) {
       throw new Error(`Unknown gate type: ${gateType}`);
   }
 }
-// 추가로 할 것 : 전선 기능
+
+function drawWire(gate, power, direction, location) {
+  ctxs[gate].beginPath();
+  ctxs[gate].strokeStyle = power == "On" ? 'skyblue' : black;
+
+  if (direction == 'input') {
+    
+  }
+}

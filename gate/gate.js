@@ -83,6 +83,8 @@ Promise.all([offReady, onReady])
           imgSize.switch.width,
           imgSize.switch.height
         );
+        drawWire(gateCtx, "Off", "input", "mid");
+        drawWire(gateCtx, "Off", "output", "mid");
       } else {
         ctxs[gateCtx].drawImage(
           switchImgs.Off,
@@ -105,10 +107,14 @@ Promise.all([offReady, onReady])
           imgSize.switch.width,
           imgSize.switch.height
         );
+        drawWire(gateCtx, "Off", "input", "top");
+        drawWire(gateCtx, "Off", "input", "bottom");
+        drawWire(gateCtx, "Off", "output", "mid");
       }
+        
     }
 
-    // 기존 On.onload의 그리기 코드
+  
     ctxs['not'].drawImage(
       switchImgs.On,
       imgOffsetX.switch.output,
@@ -116,6 +122,7 @@ Promise.all([offReady, onReady])
       imgSize.switch.width,
       imgSize.switch.height
     );
+    drawWire('not', "On", "output", "mid");
     ctxs['nand'].drawImage(
       switchImgs.On,
       imgOffsetX.switch.output,
@@ -123,6 +130,7 @@ Promise.all([offReady, onReady])
       imgSize.switch.width,
       imgSize.switch.height
     );
+    drawWire('nand', "On", "output", "mid");
     ctxs['nor'].drawImage(
       switchImgs.On,
       imgOffsetX.switch.output,
@@ -130,6 +138,7 @@ Promise.all([offReady, onReady])
       imgSize.switch.width,
       imgSize.switch.height
     );
+    drawWire('nor', "On", "output", "mid");
   })
   .catch((error) => console.error(error));
 
@@ -220,6 +229,7 @@ for (const gateCtx in ctxs) {
         imgSize.switch.width,
         imgSize.switch.height
       );
+      drawWire('not', switchKind, 'input', 'mid');
 
       switchState.not.output = calculate('not', switchState.not.input);
       switchKind = switchState.not.output ? 'On' : 'Off';
@@ -230,6 +240,7 @@ for (const gateCtx in ctxs) {
         imgSize.switch.width,
         imgSize.switch.height
       );
+      drawWire('not', switchKind, 'output', 'mid');
 
       console.log(
         `게이트 : ${gateCtx} , 입력 : ${switchState.not.input} , 출력 : ${switchState.not.output}`
@@ -247,6 +258,7 @@ for (const gateCtx in ctxs) {
         imgSize.switch.width,
         imgSize.switch.height
       );
+      drawWire(gateCtx, switchKind, 'input', inputLocate);
 
       const outputState = calculate(
         gateCtx,
@@ -263,6 +275,7 @@ for (const gateCtx in ctxs) {
           imgSize.switch.width,
           imgSize.switch.height
         );
+        drawWire(gateCtx, switchKind, 'output', 'mid');
       }
       console.log(
         `게이트 : ${gateCtx} , 입력 : ${switchState[gateCtx].input.top}, ${switchState[gateCtx].input.bottom} , 출력 : ${switchState[gateCtx].output}`
@@ -293,9 +306,33 @@ function calculate(gateType, input1, input2) {
 
 function drawWire(gate, power, direction, location) {
   ctxs[gate].beginPath();
-  ctxs[gate].strokeStyle = power == "On" ? 'skyblue' : black;
-
+  ctxs[gate].strokeStyle = power == "On" ? 'skyblue' : 'black';
+  ctxs[gate].lineWidth = 5;
+  let startX;
+  let endX;
+  let startY;
+  let endY;
+  //그리는 위치 조정
   if (direction == 'input') {
-    
+    startX = imgOffsetX.switch.input + imgSize.switch.width;
+    endX = imgOffsetX.gate;
   }
+  else if (direction == 'output') {
+    startX = imgOffsetX.gate + imgSize.gate;
+    endX = imgOffsetX.switch.output;
+  }
+  if (location == 'top') {
+    startY = imgOffsetY.switch.top + imgSize.switch.height/2;
+  }
+  else if (location == 'mid') {
+    startY = imgOffsetY.switch.mid + imgSize.switch.height/2;
+  }
+  else if (location == 'bottom') {
+    startY = imgOffsetY.switch.bottom + imgSize.switch.height/2;
+  }
+  endY = startY;
+
+  ctxs[gate].moveTo(startX, startY);
+  ctxs[gate].lineTo(endX, endY);
+  ctxs[gate].stroke();
 }

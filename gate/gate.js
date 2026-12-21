@@ -33,38 +33,38 @@ const switchImgs = {
 
 const tds = {
   not : {
-    1: document.querySelectorAll('not-1'),
-    2: document.querySelectorAll('not-2')
+    1: document.querySelectorAll('.not-1'),
+    2: document.querySelectorAll('.not-2')
   },
   and : {
-    1: document.querySelectorAll('and-1'),
-    2: document.querySelectorAll('and-2'),
-    3: document.querySelectorAll('and-3'),
-    4: document.querySelectorAll('and-4')
+    1: document.querySelectorAll('.and-1'),
+    2: document.querySelectorAll('.and-2'),
+    3: document.querySelectorAll('.and-3'),
+    4: document.querySelectorAll('.and-4')
   },
   or : {
-    1: document.querySelectorAll('or-1'),
-    2: document.querySelectorAll('or-2'),
-    3: document.querySelectorAll('or-3'),
-    4: document.querySelectorAll('or-4')
+    1: document.querySelectorAll('.or-1'),
+    2: document.querySelectorAll('.or-2'),
+    3: document.querySelectorAll('.or-3'),
+    4: document.querySelectorAll('.or-4')
   },
   xor : {
-    1: document.querySelectorAll('xor-1'),
-    2: document.querySelectorAll('xor-2'),
-    3: document.querySelectorAll('xor-3'),
-    4: document.querySelectorAll('xor-4')
+    1: document.querySelectorAll('.xor-1'),
+    2: document.querySelectorAll('.xor-2'),
+    3: document.querySelectorAll('.xor-3'),
+    4: document.querySelectorAll('.xor-4')
   },
   nand : {
-    1: document.querySelectorAll('nand-1'),
-    2: document.querySelectorAll('nand-2'),
-    3: document.querySelectorAll('nand-3'),
-    4: document.querySelectorAll('nand-4')
+    1: document.querySelectorAll('.nand-1'),
+    2: document.querySelectorAll('.nand-2'),
+    3: document.querySelectorAll('.nand-3'),
+    4: document.querySelectorAll('.nand-4')
   },
   nor : {
-    1: document.querySelectorAll('nor-1'),
-    2: document.querySelectorAll('nor-2'),
-    3: document.querySelectorAll('nor-3'),
-    4: document.querySelectorAll('nor-4')
+    1: document.querySelectorAll('.nor-1'),
+    2: document.querySelectorAll('.nor-2'),
+    3: document.querySelectorAll('.nor-3'),
+    4: document.querySelectorAll('.nor-4')
   }
 };
 
@@ -324,7 +324,6 @@ for (const gateCtx in ctxs) {
       let addRow;
       if (switchState[gateCtx].input.top) {
         addRow = switchState[gateCtx].input.bottom ? '4' : '3';
-        consle.log('top true');
       }
       else {
         addRow = switchState[gateCtx].input.bottom ? '2' : '1';

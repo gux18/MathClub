@@ -8,26 +8,78 @@
 </head>
 <body>
     <h1 class="title">논리 게이트</h1>
-    
+
     <h2>NOT 게이트</h2>
     <p>NOT 게이트는 입력이 1이면 출력이 0, 입력이 0이면 출력이 1인 논리 게이트입니다.</p>
     <canvas id="notGateCanvas" width="400" height="250"></canvas>
+    <table>
+        <thead><tr><th>A</th><th>출력</th></tr></thead>
+        <tbody>
+            <tr><td><span class="highlight not-1">0</span></td><td><span class="highlight not-1">1</span></td></tr>
+            <tr><td><span class="not-2">1</span></td><td><span class="not-2">0</span></td></tr>
+        </tbody>
+    </table>
     <h2>AND 게이트</h2>
     <p>AND 게이트는 두 입력이 모두 1일 때만 출력이 1인 논리 게이트입니다.</p>
     <canvas id="andGateCanvas" width="400" height="250"></canvas>
+    <table>
+        <thead><tr><th>입력 A</th><th>입력 B</th><th>출력 Y</th></tr></thead>
+        <tbody>
+            <tr><td><span class="highlight and-1">0</span></td><td><span class="highlight and-1">0</span></td><td><span class="highlight and-1">0</span></td></tr>
+            <tr><td><span class="and-2">0</span></td><td><span class="and-2">1</span></td><td><span class="and-2">0</span></td></tr>
+            <tr><td><span class="and-3">1</span></td><td><span class="and-3">0</span></td><td><span class="and-3">0</span></td></tr>
+            <tr><td><span class="and-4">1</span></td><td><span class="and-4">1</span></td><td><span class="and-4">1</span></td></tr>
+        </tbody>
+    </table>
     <h2>OR 게이트</h2>
     <p>OR 게이트는 두 입력 중 하나라도 1이면 출력이 1인 논리 게이트입니다.</p>
     <canvas id="orGateCanvas" width="400" height="250"></canvas>
+    <table>
+        <thead><tr><th>입력 A</th><th>입력 B</th><th>출력 Y</th></tr></thead>
+        <tbody>
+            <tr><td><span class="highlight or-1">0</span></td><td><span class="highlight or-1">0</span></td><td><span class="highlight or-1">0</span></td></tr>
+            <tr><td><span class="or-2">0</span></td><td><span class="or-2">1</span></td><td><span class="or-2">1</span></td></tr>
+            <tr><td><span class="or-3">1</span></td><td><span class="or-3">0</span></td><td><span class="or-3">1</span></td></tr>
+            <tr><td><span class="or-4">1</span></td><td><span class="or-4">1</span></td><td><span class="or-4">1</span></td></tr>
+        </tbody>
+    </table>
     <h2>XOR 게이트</h2>
     <p>XOR 게이트는 두 입력이 다를 때만 출력이 1인 논리 게이트입니다.</p>
     <canvas id="xorGateCanvas" width="400" height="250"></canvas>
+    <table>
+        <thead><tr><th>입력 A</th><th>입력 B</th><th>출력 Y</th></tr></thead>
+        <tbody>
+            <tr><td><span class="highlight xor-1">0</span></td><td><span class="highlight xor-1">0</span></td><td><span class="highlight xor-1">0</span></td></tr>
+            <tr><td><span class="xor-2">0</span></td><td><span class="xor-2">1</span></td><td><span class="xor-2">1</span></td></tr>
+            <tr><td><span class="xor-3">1</span></td><td><span class="xor-3">0</span></td><td><span class="xor-3">1</span></td></tr>
+            <tr><td><span class="xor-4">1</span></td><td><span class="xor-4">1</span></td><td><span class="xor-4">0</span></td></tr>
+        </tbody>
+    </table>
     <h2>NAND 게이트</h2>
     <p>NAND 게이트는 AND 게이트의 출력을 반전한 것입니다.</p>
     <canvas id="nandGateCanvas" width="400" height="250"></canvas>
+    <table>
+        <thead><tr><th>입력 A</th><th>입력 B</th><th>출력 Y</th></tr></thead>
+        <tbody>
+            <tr><td><span class="highlight nand-1">0</span></td><td><span class="highlight nand-1">0</span></td><td><span class="highlight nand-1">1</span></td></tr>
+            <tr><td><span class="nand-2">0</span></td><td><span class="nand-2">1</span></td><td><span class="nand-2">1</span></td></tr>
+            <tr><td><span class="nand-3">1</span></td><td><span class="nand-3">0</span></td><td><span class="nand-3">1</span></td></tr>
+            <tr><td><span class="nand-4">1</span></td><td><span class="nand-4">1</span></td><td><span class="nand-4">0</span></td></tr>
+        </tbody>
+    </table>
     <h2>NOR 게이트</h2>
     <p>NOR 게이트는 OR 게이트의 출력을 반전한 것입니다.</p>
     <canvas id="norGateCanvas" width="400" height="250"></canvas>
-    
+    <table>
+        <thead><tr><th>입력 A</th><th>입력 B</th><th>출력 Y</th></tr></thead>
+        <tbody>
+            <tr><td><span class="highlight nor-1">0</span></td><td><span class="highlight nor-1">0</span></td><td><span class="highlight nor-1">1</span></td></tr>
+            <tr><td><span class="nor-2">0</span></td><td><span class="nor-2">1</span></td><td><span class="nor-2">0</span></td></tr>
+            <tr><td><span class="nor-3">1</span></td><td><span class="nor-3">0</span></td><td><span class="nor-3">0</span></td></tr>
+            <tr><td><span class="nor-4">1</span></td><td><span class="nor-4">1</span></td><td><span class="nor-4">0</span></td></tr>
+        </tbody>
+    </table>
+
     <script src="gate.js"></script>
 </body>
 </html>

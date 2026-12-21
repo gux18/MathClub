@@ -37,8 +37,8 @@ const imgSize = {
 const imgLayout = {
     half: {
         input: {
-            top: { x: 20, y: 70 },
-            bottom: { x: 20, y: 200 }
+            top: { x: 20, y: 50 },
+            bottom: { x: 20, y: 220 }
         },
 
         gate: {
@@ -97,50 +97,38 @@ function drawHalfAdder() {
     const ctx = ctxs.half;
     const layout = imgLayout.half;
 
-    // 기존 화면 지우기
-    ctx.clearRect(
-        0,
-        0,
-        canvases.half.width,
-        canvases.half.height
-    );
-
     // 현재 입력값과 출력값
     const input = switchState.half.input;
     const output = switchState.half.output;
 
     // 입력 -> XOR 게이트 전선
-    drawWire(
+    drawinputWire(
         ctx,
         input.top,
-        layout.input.top,
-        layout.gate.xor,
-        "input"
+        "top",
+        "xor"
     );
 
-    drawWire(
+    drawinputWire(
         ctx,
         input.bottom,
-        layout.input.bottom,
-        layout.gate.xor,
-        "input"
+        "bottom",
+        "xor"
     );
 
     // 입력 -> AND 게이트 전선
-    drawWire(
+    drawinputWire(
         ctx,
         input.top,
-        layout.input.top,
-        layout.gate.and,
-        "input"
+        "top",
+        "and"
     );
 
-    drawWire(
+    drawinputWire(
         ctx,
         input.bottom,
-        layout.input.bottom,
-        layout.gate.and,
-        "input"
+        "bottom",
+        "and"
     );
 
     // XOR -> 출력 전선
@@ -207,13 +195,13 @@ function drawHalfAdder() {
 
 
 // 입력 전선 그리기
-function drawWire(ctx, power, inputPos, gatePos, direction) {
-    const startX = inputPos.x + imgSize.switch.width;
-    const startY = inputPos.y + imgSize.switch.height / 2;
-
-    const endX = gatePos.x;
-    const endY = gatePos.y + imgSize.gate.height / 2;
-
+function drawinputWire(ctx, power, inputPos, gatePos) {
+    if (ctx == ctxs.half) {
+    const startX = imgLayout.half.input[inputPos].x + imgSize.switch.width;
+    const startY = imgLayout.half.input[inputPos].y + imgSize.switch.height / 2;
+    let endX = imgLayout.half.gate[gatePos].x;
+    const endY = (inputPos == "top" && gatePos == "xor") || (inputPos == "bottom" && gatePos == "and") ? startY : imgLayout.half.gate[gatePos].y + imgSize.gate.height/2;
+    console.log(inputPos, gatePos, startY, endY);
     ctx.beginPath();
     ctx.strokeStyle = power ? "skyblue" : "black";
     ctx.lineWidth = 5;
@@ -221,13 +209,20 @@ function drawWire(ctx, power, inputPos, gatePos, direction) {
     ctx.moveTo(startX, startY);
 
     // 중간 지점을 거쳐 게이트에 연결
-    const midX = (startX + endX) / 2;
+    const midX = {
+        first : (startX + endX) * 2/ 5,
+        second : (startX + endX) * 3 / 5
+    };
 
-    ctx.lineTo(midX, startY);
-    ctx.lineTo(midX, endY);
+    ctx.lineTo(midX.first, startY);
+    ctx.lineTo(midX.second, endY);
     ctx.lineTo(endX, endY);
 
     ctx.stroke();
+    }
+    else { //전가산기
+
+    }
 }
 
 
@@ -288,18 +283,27 @@ canvases.half.addEventListener("click", (event) => {
     switchState.half.input[clickedLocation] =
         !switchState.half.input[clickedLocation];
 
+    let switchImgKind = switchState.half.input[clickedLocation] ? "On" : "Off";
+    ctxs.half.drawImage(switchImgs[switchImgKind], imgLayout.half.input[clickedLocation].x, imgLayout.half.input[clickedLocation].y, imgSize.switch.width, imgSize.switch.height );
+    drawinputWire(ctxs.half, switchState.half.input[clickedLocation], clickedLocation, "xor");
+    drawinputWire(ctxs.half, switchState.half.input[clickedLocation], clickedLocation, "and");
+    
+
     // 출력 계산
     const a = switchState.half.input.top;
     const b = switchState.half.input.bottom;
 
     // XOR : 합
     switchState.half.output.top = calculate("xor", a, b);
-
+    switchImgKind = switchState.half.output.top ? "On" : "Off";
+    ctxs.half.drawImage(switchImgs[switchImgKind], imgLayout.half.output.top.x, imgLayout.half.output.top.y, imgSize.switch.width, imgSize.switch.height );
+    drawOutputWire(ctxs.half, switchState.half.output.top, imgLayout.half.gate.xor, imgLayout.half.output.top);
     // AND : 자리올림
     switchState.half.output.bottom = calculate("and", a, b);
+    switchImgKind = switchState.half.output.bottom ? "On" : "Off";
+    ctxs.half.drawImage(switchImgs[switchImgKind], imgLayout.half.output.bottom.x, imgLayout.half.output.bottom.y, imgSize.switch.width, imgSize.switch.height );
+    drawOutputWire(ctxs.half, switchState.half.output.bottom, imgLayout.half.gate.and, imgLayout.half.output.bottom);
 
-    // 변경된 상태로 캔버스 다시 그리기
-    drawHalfAdder();
 
     console.log(
         `입력 A: ${a}, 입력 B: ${b}, ` +

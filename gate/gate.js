@@ -31,6 +31,45 @@ const switchImgs = {
   Off: new Image()
 };
 
+const tds = {
+  not : {
+    1: document.querySelectorAll('not-1'),
+    2: document.querySelectorAll('not-2')
+  },
+  and : {
+    1: document.querySelectorAll('and-1'),
+    2: document.querySelectorAll('and-2'),
+    3: document.querySelectorAll('and-3'),
+    4: document.querySelectorAll('and-4')
+  },
+  or : {
+    1: document.querySelectorAll('or-1'),
+    2: document.querySelectorAll('or-2'),
+    3: document.querySelectorAll('or-3'),
+    4: document.querySelectorAll('or-4')
+  },
+  xor : {
+    1: document.querySelectorAll('xor-1'),
+    2: document.querySelectorAll('xor-2'),
+    3: document.querySelectorAll('xor-3'),
+    4: document.querySelectorAll('xor-4')
+  },
+  nand : {
+    1: document.querySelectorAll('nand-1'),
+    2: document.querySelectorAll('nand-2'),
+    3: document.querySelectorAll('nand-3'),
+    4: document.querySelectorAll('nand-4')
+  },
+  nor : {
+    1: document.querySelectorAll('nor-1'),
+    2: document.querySelectorAll('nor-2'),
+    3: document.querySelectorAll('nor-3'),
+    4: document.querySelectorAll('nor-4')
+  }
+};
+
+
+
 // 게이트, 스위치 이미지 그리기
 for (const gate in gateImgs) {
   gateImgs[gate].src = `../image/${gate}.png`;
@@ -77,14 +116,16 @@ Promise.all([offReady, onReady])
           imgSize.switch.height
         );
         ctxs[gateCtx].drawImage(
-          switchImgs.Off,
+          switchImgs.On,
           imgOffsetX.switch.output,
           imgOffsetY.switch.mid,
           imgSize.switch.width,
           imgSize.switch.height
         );
         drawWire(gateCtx, "Off", "input", "mid");
-        drawWire(gateCtx, "Off", "output", "mid");
+        drawWire(gateCtx, "On", "output", "mid");
+        writeText(gateCtx, false, 'input', 'mid', 'A(입력)');
+        writeText(gateCtx, true, 'output', 'mid', '출력');
       } else {
         ctxs[gateCtx].drawImage(
           switchImgs.Off,
@@ -110,19 +151,21 @@ Promise.all([offReady, onReady])
         drawWire(gateCtx, "Off", "input", "top");
         drawWire(gateCtx, "Off", "input", "bottom");
         drawWire(gateCtx, "Off", "output", "mid");
+
+        writeText(gateCtx, false, 'input', 'top', 'A(입력)');
+        writeText(gateCtx, false, 'input', 'bottom', 'B(입력)');
+        writeText(
+          gateCtx,
+          gateCtx == "nand" || gateCtx == "nor",
+          'output',
+          'mid',
+          '출력'
+        );
       }
         
     }
 
-  
-    ctxs['not'].drawImage(
-      switchImgs.On,
-      imgOffsetX.switch.output,
-      imgOffsetY.switch.mid,
-      imgSize.switch.width,
-      imgSize.switch.height
-    );
-    drawWire('not', "On", "output", "mid");
+
     ctxs['nand'].drawImage(
       switchImgs.On,
       imgOffsetX.switch.output,
@@ -220,6 +263,12 @@ for (const gateCtx in ctxs) {
     };
 
     if (gateCtx === 'not' && inputClicked.mid) {
+      //입력 부분
+      let removeRow = switchState.not.input ? '2' : '1';
+      let addRow = switchState.not.input ? '1' : '2';
+      removeHighlight('not', removeRow);
+      addHighlight('not', addRow);
+
       switchState.not.input = !switchState.not.input;
       let switchKind = switchState.not.input ? 'On' : 'Off';
       ctxs.not.drawImage(
@@ -230,7 +279,8 @@ for (const gateCtx in ctxs) {
         imgSize.switch.height
       );
       drawWire('not', switchKind, 'input', 'mid');
-
+      writeText('not', switchState.not.input, 'input', 'mid', 'A(입력)')
+      //출력 부분
       switchState.not.output = calculate('not', switchState.not.input);
       switchKind = switchState.not.output ? 'On' : 'Off';
       ctxs.not.drawImage(
@@ -241,11 +291,22 @@ for (const gateCtx in ctxs) {
         imgSize.switch.height
       );
       drawWire('not', switchKind, 'output', 'mid');
+      writeText('not', switchState.not.output, 'output', 'mid', '출력')
+
 
       console.log(
         `게이트 : ${gateCtx} , 입력 : ${switchState.not.input} , 출력 : ${switchState.not.output}`
       );
     } else if (gateCtx !== 'not' && (inputClicked.top || inputClicked.bottom)) {
+      let removeRow;
+      if (switchState[gateCtx].input.top) {
+        removeRow = switchState[gateCtx].input.bottom ? '4' : '3';
+      }
+      else {
+        removeRow = switchState[gateCtx].input.bottom ? '2' : '1';
+      }
+      removeHighlight(gateCtx, removeRow);
+      //입력 부분
       const inputLocate = inputClicked.top ? 'top' : 'bottom';
       switchState[gateCtx].input[inputLocate] =
         !switchState[gateCtx].input[inputLocate];
@@ -259,6 +320,17 @@ for (const gateCtx in ctxs) {
         imgSize.switch.height
       );
       drawWire(gateCtx, switchKind, 'input', inputLocate);
+      writeText(gateCtx, switchState[gateCtx].input[inputLocate], 'input', inputLocate, inputLocate === 'top' ? 'A(입력)' : 'B(입력)')
+      let addRow;
+      if (switchState[gateCtx].input.top) {
+        addRow = switchState[gateCtx].input.bottom ? '4' : '3';
+        consle.log('top true');
+      }
+      else {
+        addRow = switchState[gateCtx].input.bottom ? '2' : '1';
+      }
+      addHighlight(gateCtx, addRow);
+      //출력 부분
 
       const outputState = calculate(
         gateCtx,
@@ -276,6 +348,7 @@ for (const gateCtx in ctxs) {
           imgSize.switch.height
         );
         drawWire(gateCtx, switchKind, 'output', 'mid');
+        writeText(gateCtx, switchState[gateCtx].output, 'output', 'mid', '출력')
       }
       console.log(
         `게이트 : ${gateCtx} , 입력 : ${switchState[gateCtx].input.top}, ${switchState[gateCtx].input.bottom} , 출력 : ${switchState[gateCtx].output}`
@@ -335,4 +408,28 @@ function drawWire(gate, power, direction, location) {
   ctxs[gate].moveTo(startX, startY);
   ctxs[gate].lineTo(endX, endY);
   ctxs[gate].stroke();
+}
+
+function writeText(gate, ifOn, direction, location, text) {
+  ctxs[gate].fillStyle = ifOn ? 'skyblue' : 'black';
+  ctxs[gate].font = "20px Arial";
+  ctxs[gate].textAlign = "center";
+  const x = imgOffsetX.switch[direction] + imgSize.switch.width / 2;
+  const y = imgOffsetY.switch[location] - 10;
+
+  ctxs[gate].fillText(text, x, y);
+}
+
+function addHighlight(gate, row) {
+for (const td of tds[gate][row]) {
+    td.classList.add('highlight');
+    console.log(td);
+  }
+}
+
+function removeHighlight(gate, row) {
+  for (const td of tds[gate][row]) {
+    td.classList.remove('highlight');
+    console.log('td');
+  }
 }
